@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071326">
+  <title>Ryusei's Birthday World</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+    :root {
+      --sky: #071326;
+      --panel: rgba(8, 20, 39, .88);
+      --cyan: #69f5ff;
+      --mint: #8dffbd;
+      --gold: #ffe58a;
+      --pixel: 'Press Start 2P', monospace;
+      --body: 'Nunito', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: #f4fbff; font-family: var(--body);
+      background: radial-gradient(ellipse at 50% 0%, #1a3760 0%, #0b1d36 42%, #050b18 100%);
+      overflow-x: hidden;
+    }
+    button { font: inherit; }
+    .stars, .stars::before, .stars::after {
+      position: fixed; inset: 0; pointer-events: none; content: ""; z-index: -1;
+      background-image:
+        radial-gradient(2px 2px at 8% 18%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 22% 42%, #bdefff 98%, transparent),
+        radial-gradient(2px 2px at 38% 12%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 61% 30%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 79% 15%, #d7faff 98%, transparent),
+        radial-gradient(1px 1px at 91% 47%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 70% 66%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 13% 72%, #d7faff 98%, transparent);
+      animation: twinkle 5s ease-in-out infinite alternate;
+    }
+    .stars::before { opacity: .55; transform: translateY(20px) scale(1.1); }
+    .stars::after { opacity: .35; transform: translateY(-20px) scale(.9); }
+    @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+
+    .moon {
+      position: fixed; width: 78px; height: 78px; border-radius: 50%;
+      right: 9%; top: 65px; background: #fff3b7;
+      box-shadow: 0 0 25px #fff0a8, 0 0 75px rgba(255, 230, 145, .4);
+      z-index: -1;
+    }
+    .moon::after {
+      content: ""; position: absolute; width: 70px; height: 70px; border-radius: 50%;
+      background: #132747; left: -17px; top: -8px;
+    }
+    .wrap { width: min(100% - 28px, 980px); margin: auto; }
+    header { text-align: center; padding: 45px 0 22px; position: relative; }
+    .eyebrow { color: var(--mint); font-size: .75rem; letter-spacing: 3px; font-weight: 900; text-transform: uppercase; }
+    h1 {
+      font: clamp(1.35rem, 4.8vw, 2.55rem)/1.5 var(--pixel);
+      color: #fff; text-shadow: 4px 4px 0 #315b87, 0 0 22px rgba(105,245,255,.4);
+      margin: 17px 0 12px;
+    }
+    .subtitle { color: #c4d9f1; font-size: 1.05rem; margin: 0 auto; max-width: 620px; }
+    .pixel { image-rendering: pixelated; }
+    .scene {
+      height: 230px; margin: 20px 0 28px; position: relative; overflow: hidden;
+      border: 4px solid #243e5e; border-radius: 9px;
+      background: linear-gradient(#142d50 0 66%, #24446a 66% 100%);
+      box-shadow: 0 12px 35px #0008, inset 0 0 35px #050d1b;
+    }
+    .scene .cloud { position: absolute; width: 78px; height: 18px; background: #9bb7d1; opacity: .55; top: 48px; left: 14%; box-shadow: 18px -13px #9bb7d1, 37px 0 #9bb7d1; }
+    .hill { position: absolute; bottom: 54px; width: 240px; height: 95px; background: #1b654e; clip-path: polygon(0 100%, 25% 30%, 45% 55%, 65% 0, 100% 100%); }
+    .hill.one { left: -20px; } .hill.two { right: -25px; background: #205b4b; transform: scaleX(-1); }
+    .ground { position: absolute; bottom: 0; width: 100%; height: 58px; background: repeating-linear-gradient(90deg,#3e8a49 0 32px,#34773e 32px 64px); border-top: 10px solid #6cc65d; }
+    .tree { position: absolute; bottom: 52px; width: 25px; height: 70px; background: #795033; }
+    .tree::before { content:""; position:absolute; width:76px; height:68px; left:-25px; top:-45px; background:#1d8057; box-shadow: 0 -14px #239664, 13px 10px #176c4a; }
+    .tree.t1 { left: 17%; transform: scale(.8); } .tree.t2 { right: 19%; transform: scale(1.05); }
+    .cabin { position:absolute; bottom:52px; left:50%; transform:translateX(-50%); width:112px; height:76px; background:#98653f; border:5px solid #5c3b2b; }
+    .cabin::before { content:""; position:absolute; left:-13px; top:-31px; width:128px; height:35px; background:#b24c3e; clip-path:polygon(50% 0,100% 100%,0 100%); }
+    .cabin::after { content:""; position:absolute; bottom:0; left:43px; width:24px; height:42px; background:#49342e; }
+    .window { position:absolute; top:16px; left:12px; width:22px; height:22px; background:#ffe98b; box-shadow:0 0 18px #ffe98b; }
+    .lantern { position:absolute; bottom:57px; left:calc(50% + 82px); width:12px; height:18px; background:#ffdc74; box-shadow:0 0 18px 7px #ffca5b; }
+    .panel {
+      background: var(--panel); border: 2px solid #294969; border-radius: 12px;
+      padding: clamp(18px, 4vw, 30px); box-shadow: 0 15px 40px #0005;
+      backdrop-filter: blur(8px); margin: 20px 0;
+    }
+    .section-title { font: .85rem/1.8 var(--pixel); color: var(--cyan); margin: 0 0 16px; }
+    .intro { text-align: center; }
+    .intro p { color: #d0e0f2; line-height: 1.7; margin: 0 auto 20px; max-width: 650px; }
+    .btn {
+      border: 0; border-bottom: 5px solid #245b42; border-radius: 7px;
+      padding: 14px 20px; background: #55c982; color: #062015;
+      font-weight: 900; cursor: pointer; box-shadow: 0 5px 18px #50d78a35;
+      transition: transform .15s, filter .15s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .btn.secondary { background: #75dff0; border-bottom-color: #28718a; color: #06202c; }
+    .btn.gold { background: #ffdc79; border-bottom-color: #a87925; color: #332006; }
+    .game-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .score {
+      padding: 10px 14px; border-radius: 7px; background: #102a46; border: 1px solid #376083;
+      font-weight: 900; color: var(--gold);
+    }
+    .instructions { color:#c5d8ec; line-height:1.6; margin: 0 0 15px; }
+    .board {
+      display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:7px;
+      padding:10px; background:#09182a; border:3px solid #294969; border-radius:8px;
+      max-width:520px; margin:16px auto;
+    }
+    .tile {
+      aspect-ratio:1; border:2px solid #345879; border-bottom-width:5px; border-radius:5px;
+      background:linear-gradient(145deg,#274b67,#18334f); color:white; font-size:clamp(1.3rem,5vw,2rem);
+      cursor:pointer; display:grid; place-items:center; transition:filter .15s, transform .15s;
+      min-width:0;
+    }
+    .tile:hover:not(:disabled) { filter:brightness(1.35); transform:translateY(-2px); }
+    .tile:disabled { cursor:default; opacity:1; }
+    .tile.found { background:#145c69; border-color:#55e8ee; box-shadow:inset 0 0 18px #36dce955; }
+    .tile.empty { background:#1a2c3e; color:#657f96; }
+    .game-actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    .status { min-height:28px; text-align:center; color:#aeefff; font-weight:800; margin:10px 0 0; }
+    .chest-wrap { text-align:center; padding:10px 0 0; }
+    .chest {
+      font-size:4rem; background:transparent; border:0; cursor:pointer; filter:drop-shadow(0 0 15px #ffc85c);
+      transition:transform .2s; display:inline-block;
+    }
+    .chest:hover { transform:scale(1.12) rotate(-3deg); }
+    .chest:disabled { cursor:default; filter:grayscale(.5); }
+    .hidden { display:none !important; }
+    .letter {
+      text-align:center; border:2px dashed #e5c66f; background:linear-gradient(145deg,#182e4b,#17243a);
+      border-radius:10px; padding:26px 18px; margin-top:20px; animation:pop .5s ease both;
+    }
+    @keyframes pop { from { opacity:0; transform:scale(.92); } to { opacity:1; transform:scale(1); } }
+    .letter .big { font-size:2.8rem; margin:0 0 12px; }
+    .letter h2 { font:clamp(.9rem,3vw,1.2rem)/1.8 var(--pixel); color:var(--gold); }
+    .letter p { color:#e3edf8; font-size:1.1rem; line-height:1.8; max-width:560px; margin:14px auto; }
+    .sparkle { color:#8ef8ff; text-shadow:0 0 12px #8ef8ff; }
+    footer { text-align:center; color:#829bb5; font-size:.85rem; padding:25px 0 35px; }
+    @media (max-width:520px) {
+      header { padding-top:35px; }
+      .moon { width:55px; height:55px; right:7%; top:28px; }
+      .moon::after { width:50px; height:50px; }
+      .scene { height:190px; }
+      .board { gap:5px; padding:6px; }
+      .panel { padding:17px 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="stars"></div><div class="moon"></div>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">✦ A tiny world made just for you ✦</div>
+      <h1>RYUSEI'S<br>BIRTHDAY WORLD</h1>
+      <p class="subtitle">A little adventure under a sky full of stars.</p>
+    </header>
+
+    <section class="scene" aria-label="Pixel art night landscape">
+      <div class="cloud"></div><div class="hill one"></div><div class="hill two"></div>
+      <div class="tree t1"></div><div class="tree t2"></div>
+      <div class="cabin"><div class="window"></div></div><div class="lantern"></div>
+      <div class="ground"></div>
+    </section>
+
+    <section class="panel intro">
+      <h2 class="section-title">✧ YOUR ADVENTURE BEGINS ✧</h2>
+      <p>Hey, Ryusei! Your birthday world is waiting. There are diamonds hidden around this little blocky world, and a special surprise locked inside a treasure chest.</p>
+      <button class="btn" id="startBtn">⛏ START ADVENTURE</button>
+    </section>
+
+    <section class="panel hidden" id="gameSection">
+      <div class="game-head">
+        <h2 class="section-title">💎 DIAMOND HUNT</h2>
+        <div class="score">Diamonds: <span id="score">0</span> / 5</div>
+      </div>
+      <p class="instructions">Tap the blocks to search for <strong>5 hidden diamonds</strong>. Find them all to unlock the chest! You can search every block once.</p>
+      <div class="board" id="board" aria-label="Diamond hunt game board"></div>
+      <p class="status" id="gameStatus" aria-live="polite">The diamonds are hiding. Good luck!</p>
+      <div class="game-actions">
+        <button class="btn secondary" id="resetBtn">↻ New hunt</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="chestSection">
+      <h2 class="section-title">🏆 TREASURE UNLOCKED</h2>
+      <div class="chest-wrap">
+        <p class="instructions">You found every diamond! Your birthday treasure is ready.</p>
+        <button class="chest" id="chestBtn" aria-label="Open birthday treasure chest">🧰</button>
+        <p class="status">Tap the chest to reveal your surprise!</p>
+      </div>
+      <div class="letter hidden" id="birthdayLetter">
+        <div class="big">🎂🎉💎</div>
+        <div class="sparkle">✦ A MESSAGE JUST FOR YOU ✦</div>
+        <h2>HAPPY BIRTHDAY, RYUSEI!</h2>
+        <p>Wishing you a year filled with good moments, unexpected adventures, endless laughter and dreams that come true.</p>
+        <p>May your world always be full of bright days, loyal people and beautiful little surprises. Keep being amazing!</p>
+        <p><strong>You're one of the rarest diamonds in this world. ♡</strong></p>
+        <div class="big">✨🎁🌙</div>
+      </div>
+    </section>
+    <footer>Made with 💚, a little pixel magic and lots of good wishes.</footer>
+  </main>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const gameSection = document.getElementById('gameSection');
+    const chestSection = document.getElementById('chestSection');
+    const board = document.getElementById('board');
+    const scoreEl = document.getElementById('score');
+    const statusEl = document.getElementById('gameStatus');
+    const resetBtn = document.getElementById('resetBtn');
+    const chestBtn = document.getElementById('chestBtn');
+    const letter = document.getElementById('birthdayLetter');
+
+    const TOTAL_TILES = 25;
+    const DIAMONDS_TO_FIND = 5;
+    let diamondPositions = new Set();
+    let foundPositions = new Set();
+    let searchedPositions = new Set();
+
+    function chooseDiamonds() {
+      diamondPositions = new Set();
+      while (diamondPositions.size < DIAMONDS_TO_FIND) {
+        diamondPositions.add(Math.floor(Math.random() * TOTAL_TILES));
+      }
+    }
+
+    function updateScore() {
+      scoreEl.textContent = foundPositions.size;
+    }
+
+    function createBoard() {
+      board.innerHTML = '';
+      for (let i = 0; i < TOTAL_TILES; i++) {
+        const tile = document.createElement('button');
+        tile.className = 'tile';
+        tile.type = 'button';
+        tile.setAttribute('aria-label', `Search block ${i + 1}`);
+        tile.textContent = '▦';
+        tile.addEventListener('click', () => searchTile(i, tile));
+        board.appendChild(tile);
+      }
+    }
+
+    function searchTile(index, tile) {
+      if (searchedPositions.has(index) || foundPositions.size === DIAMONDS_TO_FIND) return;
+      searchedPositions.add(index);
+      tile.disabled = true;
+      if (diamondPositions.has(index)) {
+        foundPositions.add(index);
+        tile.textContent = '💎';
+        tile.classList.add('found');
+        tile.setAttribute('aria-label', 'Diamond found');
+        statusEl.textContent = 'Shiny! You found a diamond! ✨';
+      } else {
+        tile.textContent = '·';
+        tile.classList.add('empty');
+        tile.setAttribute('aria-label', 'Empty block');
+        statusEl.textContent = 'No diamond here. Try another block!';
+      }
+      updateScore();
+      if (foundPositions.size === DIAMONDS_TO_FIND) {
+        statusEl.textContent = 'All 5 diamonds found! The treasure chest is unlocked! 🎉';
+        chestSection.classList.remove('hidden');
+        chestSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (TOTAL_TILES - searchedPositions.size < DIAMONDS_TO_FIND - foundPositions.size) {
+        statusEl.textContent = 'That hunt ran out of blocks. Start a new hunt!';
+      }
+    }
+
+    function newHunt() {
+      foundPositions = new Set();
+      searchedPositions = new Set();
+      chooseDiamonds();
+      updateScore();
+      statusEl.textContent = 'The diamonds are hiding. Good luck!';
+      chestSection.classList.add('hidden');
+      letter.classList.add('hidden');
+      chestBtn.disabled = false;
+      chestBtn.textContent = '🧰';
+      createBoard();
+    }
+
+    startBtn.addEventListener('click', () => {
+      gameSection.classList.remove('hidden');
+      newHunt();
+      gameSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    resetBtn.addEventListener('click', newHunt);
+    chestBtn.addEventListener('click', () => {
+      letter.classList.remove('hidden');
+      chestBtn.disabled = true;
+      chestBtn.textContent = '🎁';
+      letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      launchConfetti();
+    });
+
+    function launchConfetti() {
+      const emojis = ['✨', '💎', '🎉', '⭐', '🎊'];
+      for (let i = 0; i < 24; i++) {
+        const bit = document.createElement('span');
+        bit.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        bit.style.position = 'fixed';
+        bit.style.left = Math.random() * 100 + 'vw';
+        bit.style.top = '-30px';
+        bit.style.zIndex = '10';
+        bit.style.pointerEvents = 'none';
+        bit.style.fontSize = (16 + Math.random() * 16) + 'px';
+        bit.style.transition = 'transform 2.3s ease-in, opacity 2.3s ease-in';
+        document.body.appendChild(bit);
+        requestAnimationFrame(() => {
+          bit.style.transform = `translate(${(Math.random() - .5) * 130}px, ${window.innerHeight + 80}px) rotate(${Math.random() * 500}deg)`;
+          bit.style.opacity = '0';
+        });
+        setTimeout(() => bit.remove(), 2500);
+      }
+    }
+  </script>
+</body>
+  </html>
+  
